@@ -1,56 +1,69 @@
-import { certifications, workshops } from '../data';
-import { Award, BookOpen } from 'lucide-react';
+import { useState } from 'react'
+import { Award, BookOpen } from 'lucide-react'
+import { certifications, workshops } from '../data'
+import Reveal from './Reveal'
 
-const Certifications = () => {
+function CertGrid({ items, Icon, muted = false }) {
   return (
-    <section className="section" id="certifications">
-      <div className="container">
-        <h2 className="section-title fade-in">Certifications & Learning</h2>
-        
-        <h3 className="timeline-role fade-in" style={{ marginBottom: '2rem' }}>Professional Certifications</h3>
-        <div className="certs-grid" style={{ marginBottom: '4rem' }}>
-          {certifications.map((cert, index) => (
-            <div 
-              key={cert.name} 
-              className="glass-card fade-in"
-              style={{ padding: '1.25rem', animationDelay: `${index * 0.05}s` }}
-            >
-              <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-                <Award className="cert-icon" size={24} />
-                <div>
-                  <h4 className="cert-title">{cert.name}</h4>
-                  <span className="cert-issuer">
-                    {cert.issuer} {cert.date ? `• ${cert.date}` : ''}
-                  </span>
-                </div>
-              </div>
-            </div>
-          ))}
+    <div className="cert-grid">
+      {items.map((item) => (
+        <div key={item.name} className={`cert-card ${muted ? 'cert-card--muted' : ''}`}>
+          <Icon size={16} strokeWidth={2} className="cert-card__icon" />
+          <div>
+            <p className="cert-card__name">{item.name}</p>
+            <p className="cert-card__meta">
+              {item.issuer}
+              {item.date ? ` · ${item.date}` : ''}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function Certifications() {
+  const [tab, setTab] = useState('certs')
+
+  return (
+    <Reveal as="section" id="certifications" className="section">
+      <div className="section__header">
+        <div>
+          <p className="section__eyebrow">Credentials &amp; Awards</p>
+          <h2 className="section__title">Certifications &amp; recognition</h2>
         </div>
 
-        <h3 className="timeline-role fade-in" style={{ marginBottom: '2rem' }}>Workshops</h3>
-        <div className="certs-grid">
-          {workshops.map((workshop, index) => (
-            <div 
-              key={workshop.name} 
-              className="glass-card fade-in"
-              style={{ padding: '1.25rem', animationDelay: `${index * 0.05}s` }}
-            >
-              <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-                <BookOpen className="cert-icon" size={24} />
-                <div>
-                  <h4 className="cert-title">{workshop.name}</h4>
-                  <span className="cert-issuer">
-                    {workshop.issuer} {workshop.date ? `• ${workshop.date}` : ''}
-                  </span>
-                </div>
-              </div>
-            </div>
-          ))}
+        <div className="filter-pills" role="tablist" aria-label="Credential categories">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'certs'}
+            onClick={() => setTab('certs')}
+            className={`filter-pill ${tab === 'certs' ? 'filter-pill--active' : ''}`}
+          >
+            <span>Certifications</span>
+            <span className="filter-pill__count mono">{certifications.length}</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'workshops'}
+            onClick={() => setTab('workshops')}
+            className={`filter-pill ${tab === 'workshops' ? 'filter-pill--active' : ''}`}
+          >
+            <span>Awards &amp; Workshops</span>
+            <span className="filter-pill__count mono">{workshops.length}</span>
+          </button>
         </div>
       </div>
-    </section>
-  );
-};
 
-export default Certifications;
+      {tab === 'certs' ? (
+        <CertGrid items={certifications} Icon={Award} />
+      ) : (
+        <CertGrid items={workshops} Icon={BookOpen} muted />
+      )}
+    </Reveal>
+  )
+}
+
+export default Certifications

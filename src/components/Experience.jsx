@@ -1,28 +1,31 @@
-import { experience } from '../data';
+import { experience } from '../data'
+import Reveal from './Reveal'
 
-const Experience = () => {
+function Experience() {
   return (
-    <section className="section" id="experience">
-      <div className="container">
-        <h2 className="section-title fade-in">Experience</h2>
-        <div className="timeline">
-          {experience.map((exp, index) => (
-            <div 
-              key={index} 
-              className="timeline-item fade-in" 
-              style={{ animationDelay: `${index * 0.15}s` }}
-            >
-              <div className="timeline-dot"></div>
-              <span className="timeline-date">{exp.period}</span>
-              <h3 className="timeline-role">{exp.role}</h3>
-              <h4 className="timeline-org">{exp.org}</h4>
-              <p className="project-desc">{exp.detail}</p>
+    <Reveal as="section" id="experience" className="section">
+      <p className="section__eyebrow">Experience</p>
+      <div className="timeline">
+        {experience.map((item, index) => (
+          <div key={`${item.role}-${item.org}`} className="timeline__row">
+            <div className="timeline__marker">
+              <span className="timeline__dot" />
+              {index !== experience.length - 1 && <span className="timeline__line" />}
             </div>
-          ))}
-        </div>
+            <div className="timeline__body">
+              <div className="timeline__head">
+                <h3>
+                  {item.role} <span className="dim">· {item.org}</span>
+                </h3>
+                <span className="timeline__period mono">{item.period}</span>
+              </div>
+              <p className="timeline__detail">{item.detail}</p>
+            </div>
+          </div>
+        ))}
       </div>
-    </section>
-  );
-};
+    </Reveal>
+  )
+}
 
-export default Experience;
+export default Experience
